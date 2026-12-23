@@ -1,0 +1,33 @@
+{
+  "name": "cortex",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Autonomous Night Shift SRE agent crew built on Future AGI Omega and Sonar Tirion",
+  "engines": {
+    "node": ">=22.18.0"
+  },
+  "scripts": {
+    "verify-log": "node dist/verify-log.js",
+    "pretest": "npm run build",
+    "build": "tsc",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "test:coverage": "vitest run --coverage && npm run coverage:runtime",
+    "report:html": "node dist/cli.js",
+    "verify:log": "node scripts/verify-log.mjs",
+    "pull-the-plug": "node scripts/pull-the-plug.mjs",
+    "coverage:runtime": "node --test --experimental-test-coverage --test-reporter=spec --test-reporter-destination=stdout --test-reporter=lcov --test-reporter-destination=coverage/runtime.info --test-coverage-include=\"**/verify-shift.mjs\" --test-coverage-include=\"**/monitor.mjs\" --test-coverage-include=\"**/nightshift/omega/src/*.mjs\" verify-shift.test.mjs runtime.test.mjs nightshift/omega/test/sonar-review.test.mjs && node merge-coverage.mjs"
+  },
+  "dependencies": {
+    "@future-agi/omega-core": "1.7.0",
+    "@future-agi/omega-memory": "1.7.0",
+    "@future-agi/omega-sdk": "1.7.0"
+  },
+  "devDependencies": {
+    "@types/node": "^22.14.0",
+    "@vitest/coverage-v8": "^3.1.0",
+    "typescript": "^5.8.2",
+    "vitest": "^3.1.0"
+  }
+}

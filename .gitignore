@@ -1,0 +1,23 @@
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.venv/
+venv/
+node_modules/
+.env
+.env.local
+*.log
+
+# Night Shift runtime state, traces, and coverage artifacts
+runs/
+.nightshift/
+state/
+.omega/
+nightshift/omega/.omega/
+dist/
+coverage/
+nightshift/omega/coverage/
+htmlcov/
+coverage.xml
+.coverage
+.coverage.*
